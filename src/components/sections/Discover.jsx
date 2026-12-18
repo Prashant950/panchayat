@@ -1,6 +1,6 @@
 import { useLang } from '../../context/LangContext.jsx';
 import Reveal from '../ui/Reveal.jsx';
-import { facts, tbu, pending } from '../../data/content.js';
+import { facts, villageStats, tbu, pending } from '../../data/content.js';
 import { MapPin, Building, ShieldCheck, Sparkles } from '../ui/Icons.jsx';
 
 export default function Discover() {
@@ -36,7 +36,7 @@ export default function Discover() {
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-3 sm:mt-4 font-serif text-lg sm:text-2xl text-terra font-medium">
-              अपना चिलुली, अपनी पहचान।
+              अपना चिलूली, अपनी पहचान।
             </p>
           </Reveal>
           <Reveal delay={0.2} className="mt-5 sm:mt-6 space-y-3.5 sm:space-y-4 text-sm sm:text-base leading-relaxed text-ink/80">
@@ -148,12 +148,31 @@ export default function Discover() {
             })}
           </div>
 
-          {/* Pending / Verification Indicators */}
-          <div className="border-t border-gold/25 py-4 px-2 sm:px-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/65 min-w-0">
+          {/* Verified Village Statistics & Verification Indicators */}
+          <div className="border-t border-gold/25 py-5 px-2 sm:px-3 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {villageStats.map((stat) => (
+                <div
+                  key={stat.key}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-gold/30 bg-ivory px-4 py-3 shadow-xs"
+                >
+                  <div>
+                    <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                      {tr(stat.label)}
+                    </p>
+                    <p className="text-[11px] text-ink/60 mt-0.5">{tr(stat.note)}</p>
+                  </div>
+                  <p className="font-serif text-xl sm:text-2xl font-bold text-navy shrink-0">
+                    {stat.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink/65 min-w-0 pt-1">
               <span className="flex items-center gap-2 font-medium text-gold shrink-0">
                 <Sparkles className="h-4 w-4" />
-                <span>{lang === 'hi' ? 'आधिकारिक सांख्यिकी सत्यापन:' : 'Official Stats Verification:'}</span>
+                <span>{lang === 'hi' ? 'सांख्यिकीय आंकड़े एवं अभिलेख सत्यापन:' : 'Statistical Records & Verification:'}</span>
               </span>
               <div className="flex flex-wrap gap-2 min-w-0">
                 {pending.map((k, i) => (

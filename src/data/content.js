@@ -22,6 +22,13 @@ export const site = {
   email: null,
   instagram: 'https://www.instagram.com/chiluli_tiloi_amethi_2022?cplk=Y3dqdXRmN3JhZjUx',
   facebook: 'https://www.facebook.com/share/1FEcoAnmEi/',
+  facebookGroup: 'https://www.facebook.com/share/g/1EypPtf9qp/',
+  x: 'https://x.com/CTiloi',
+  xHandle: 'CTiloi',
+  youtube: 'https://www.youtube.com/@Chiluli_Tiloi_Amethi',
+  youtubeHandle: 'Chiluli_Tiloi_Amethi',
+  linkedin: 'https://www.linkedin.com/in/chiluli-tiloi-amethi-59b840302/',
+  linkedinHandle: 'chiluli-tiloi-amethi-59b840302',
   formEndpoint: import.meta.env.VITE_FORM_ENDPOINT || '',
 };
 
@@ -36,9 +43,28 @@ export const facts = [
   [T('Development Block Code', 'विकास खण्ड कोड'), '2063'],
 ];
 
+export const villageStats = [
+  {
+    key: 'population',
+    label: T('Population', 'कुल जनसंख्या'),
+    value: '3,429',
+    note: T('Village residents', 'ग्राम निवासी')
+  },
+  {
+    key: 'households',
+    label: T('Households', 'कुल परिवार / घर'),
+    value: '627',
+    note: T('Total houses', 'पंजीकृत आवास')
+  },
+  {
+    key: 'area',
+    label: T('Total Area', 'कुल क्षेत्रफल'),
+    value: '5.29 km²',
+    note: T('Geographical area', 'भौगोलिक क्षेत्रफल')
+  }
+];
+
 export const pending = [
-  T('Population', 'जनसंख्या'),
-  T('Households', 'परिवार'),
   T('Schools & facilities', 'विद्यालय व सुविधाएँ'),
   T('Development projects', 'विकास परियोजनाएँ')
 ];

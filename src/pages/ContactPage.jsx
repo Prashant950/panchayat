@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLang } from '../context/LangContext.jsx';
 import { site } from '../data/content.js';
-import { MapPin, Phone, Building, Sparkles, Insta, Fb, CheckCircle, Close } from '../components/ui/Icons.jsx';
+import { MapPin, Phone, Building, Sparkles, Insta, Fb, XIcon, YouTube, LinkedIn, Users, CheckCircle, Close } from '../components/ui/Icons.jsx';
 
 const cats = [
   ['Suggestion', 'सुझाव (Suggestion)'],
@@ -212,36 +212,78 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Social channels preview */}
-            <div className="rounded-2xl border border-gold/30 bg-pearl p-5 shadow-md flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-gold">
-                  {hi ? 'सोशल मीडिया' : 'Social Channels'}
-                </p>
-                <p className="font-serif text-lg font-bold text-navy">
-                  {hi ? 'ऑनलाइन संदेश भेजें' : 'Send Direct Message'}
-                </p>
+            {/* Social channels & Facebook Group invite */}
+            <div className="rounded-2xl border border-gold/30 bg-pearl p-5 shadow-md space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gold">
+                    {hi ? 'सोशल मीडिया' : 'Social Channels'}
+                  </p>
+                  <p className="font-serif text-lg font-bold text-navy">
+                    {hi ? 'ऑनलाइन जुड़ें व संदेश भेजें' : 'Connect & Send Message'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={site.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
+                    aria-label="Instagram"
+                  >
+                    <Insta className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={site.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
+                    aria-label="Facebook"
+                  >
+                    <Fb className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={site.x}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
+                    aria-label="X"
+                  >
+                    <XIcon className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={site.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
+                    aria-label="YouTube"
+                  >
+                    <YouTube className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedIn className="h-5 w-5" />
+                  </a>
+                </div>
               </div>
-              <div className="flex gap-2.5">
-                <a
-                  href={site.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
-                  aria-label="Instagram"
-                >
-                  <Insta className="h-5 w-5" />
-                </a>
-                <a
-                  href={site.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-navy text-gold hover:bg-gold hover:text-navy transition shadow"
-                  aria-label="Facebook"
-                >
-                  <Fb className="h-5 w-5" />
-                </a>
-              </div>
+
+              <a
+                href={site.facebookGroup}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 rounded-xl border border-gold/40 bg-navy px-4 py-3 text-xs sm:text-sm font-semibold text-ivory transition hover:bg-gold hover:text-navy"
+              >
+                <span className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-gold shrink-0" />
+                  <span>{hi ? 'चिलूली फ़ेसबुक ग्रुप से जुड़ें (सदस्य बनें)' : 'Join Chiluli Facebook Group (Become a Member)'}</span>
+                </span>
+                <span className="shrink-0">→</span>
+              </a>
             </div>
           </div>
 

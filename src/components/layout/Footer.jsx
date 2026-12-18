@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLang } from '../../context/LangContext.jsx';
 import { site } from '../../data/content.js';
-import { Insta, Fb, Emblem } from '../ui/Icons.jsx';
+import { Insta, Fb, XIcon, YouTube, LinkedIn, Emblem, Users } from '../ui/Icons.jsx';
 
 export default function Footer() {
   const { lang, tr } = useLang();
@@ -10,7 +10,7 @@ export default function Footer() {
 
   const nav = [
     ['/', 'Home', 'मुख्य पृष्ठ'],
-    ['/about', 'About Chiluli', 'चिलुली परिचय'],
+    ['/about', 'About Chiluli', 'चिलूली परिचय'],
     ['/development', 'Development & Projects', 'ग्राम विकास कार्य'],
     ['/services', 'Public Services & Schemes', 'जन सेवाएँ व योजनाएँ'],
     ['/gallery', 'Village Gallery', 'गाँव की गैलरी'],
@@ -40,7 +40,7 @@ export default function Footer() {
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Identity & Address */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-3 group">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-gold group-hover:scale-105 transition">
                 <Emblem className="h-5 w-5" />
@@ -60,7 +60,7 @@ export default function Footer() {
             </p>
             <p className="mt-2.5 max-w-md text-xs text-ivory/60 leading-relaxed">
               {hi
-                ? 'साझा प्रयास, निरंतर विकास — गाँव का प्रत्येक नागरिक हमारे चिलुली की वास्तविक ताकत है।'
+                ? 'साझा प्रयास, निरंतर विकास — गाँव का प्रत्येक नागरिक हमारे चिलूली की वास्तविक ताकत है।'
                 : 'Shared vision, steady progress — every citizen is the foundational strength of Chiluli.'}
             </p>
             <p className="mt-3 text-xs text-gold">
@@ -89,28 +89,60 @@ export default function Footer() {
           </div>
 
           {/* Social and Support */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-4">
               {hi ? 'सोशल कनेक्ट' : 'Social Channels'}
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <a
                 aria-label="Instagram"
+                title="Instagram"
                 href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
               >
                 <Insta className="h-5 w-5" />
               </a>
               <a
                 aria-label="Facebook"
+                title="Facebook"
                 href={site.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
               >
                 <Fb className="h-5 w-5" />
+              </a>
+              <a
+                aria-label="X"
+                title={`X: ${site.xHandle}`}
+                href={site.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
+              >
+                <XIcon className="h-5 w-5" />
+              </a>
+              <a
+                aria-label="YouTube"
+                title={`YouTube: ${site.youtubeHandle}`}
+                href={site.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
+              >
+                <YouTube className="h-5 w-5" />
+              </a>
+              <a
+                aria-label="LinkedIn"
+                title={`LinkedIn: ${site.linkedinHandle}`}
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-white/5 text-gold transition hover:border-gold hover:bg-gold hover:text-navy"
+              >
+                <LinkedIn className="h-5 w-5" />
               </a>
             </div>
 

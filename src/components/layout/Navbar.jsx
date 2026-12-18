@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLang } from '../../context/LangContext.jsx';
-import { Menu, Close, Emblem, Phone, Insta, Fb } from '../ui/Icons.jsx';
+import { Menu, Close, Emblem, Phone, Insta, Fb, XIcon, YouTube, LinkedIn } from '../ui/Icons.jsx';
 import { site } from '../../data/content.js';
 
 const links = [
   ['/', 'Home', 'मुख्य पृष्ठ'],
-  ['/about', 'About', 'चिलुली परिचय'],
+  ['/about', 'About', 'चिलूली परिचय'],
   ['/development', 'Development', 'ग्राम विकास'],
   ['/services', 'Services', 'जन सेवाएँ'],
   ['/gallery', 'Gallery', 'गैलरी'],
@@ -55,7 +55,7 @@ export default function Navbar() {
   const langToggle = (
     <button
       onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wider transition-all duration-300 ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold tracking-wider transition-all duration-300 ${
         solid
           ? 'border border-navy/20 bg-navy/5 text-navy hover:bg-gold/20 hover:border-gold'
           : 'border border-gold/40 bg-gold/15 text-ivory hover:bg-gold hover:text-navy'
@@ -109,13 +109,13 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation with Active Styling */}
-          <nav className="hidden items-center gap-5 xl:gap-7 text-xs font-semibold lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-4 xl:gap-6 text-sm xl:text-[15px] font-semibold tracking-wide lg:flex" aria-label="Main navigation">
             {links.map((l) => (
               <NavLink
                 key={l[0]}
                 to={l[0]}
                 className={({ isActive }) =>
-                  `relative py-1 transition-all duration-200 hover:text-gold ${
+                  `relative whitespace-nowrap py-1.5 transition-all duration-200 hover:text-gold ${
                     isActive
                       ? 'text-gold font-bold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-gold'
                       : 'opacity-85 hover:opacity-100'
@@ -216,15 +216,15 @@ export default function Navbar() {
                 <div className="mt-2.5 flex items-center gap-3">
                   <a
                     href="tel:112"
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-ivory hover:bg-navy/80"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2.5 text-sm font-semibold text-ivory hover:bg-navy/80"
                   >
-                    <Phone className="h-3.5 w-3.5 text-gold" /> 112 आपातकाल
+                    <Phone className="h-4 w-4 text-gold" /> 112 आपातकाल
                   </a>
                   <a
                     href="tel:1076"
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-ivory hover:bg-navy/80"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-navy px-3 py-2.5 text-sm font-semibold text-ivory hover:bg-navy/80"
                   >
-                    <Phone className="h-3.5 w-3.5 text-gold" /> 1076 जनसुनवाई
+                    <Phone className="h-4 w-4 text-gold" /> 1076 जनसुनवाई
                   </a>
                 </div>
               </div>
@@ -232,12 +232,21 @@ export default function Navbar() {
               {/* Social Links in Drawer */}
               <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-ivory/70">
                 <span>{lang === 'hi' ? 'सोशल मीडिया पर जुड़ें:' : 'Connect on Social:'}</span>
-                <div className="flex gap-3">
+                <div className="flex gap-2.5">
                   <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="p-1 text-gold hover:text-ivory" aria-label="Instagram">
                     <Insta className="h-5 w-5" />
                   </a>
                   <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="p-1 text-gold hover:text-ivory" aria-label="Facebook">
                     <Fb className="h-5 w-5" />
+                  </a>
+                  <a href={site.x} target="_blank" rel="noopener noreferrer" className="p-1 text-gold hover:text-ivory" aria-label="X">
+                    <XIcon className="h-5 w-5" />
+                  </a>
+                  <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="p-1 text-gold hover:text-ivory" aria-label="YouTube">
+                    <YouTube className="h-5 w-5" />
+                  </a>
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="p-1 text-gold hover:text-ivory" aria-label="LinkedIn">
+                    <LinkedIn className="h-5 w-5" />
                   </a>
                 </div>
               </div>

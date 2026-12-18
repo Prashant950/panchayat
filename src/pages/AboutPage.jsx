@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext.jsx';
 import Reveal, { Mask } from '../components/ui/Reveal.jsx';
-import { facts, tbu, pending, site } from '../data/content.js';
+import { facts, villageStats, tbu, pending, site } from '../data/content.js';
 import { MapPin, Building, ShieldCheck, Sparkles, Users, Arrow } from '../components/ui/Icons.jsx';
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
             <span>Gram Panchayat Profile</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-medium leading-tight text-ivory">
-            {lang === 'hi' ? 'चिलुली — हमारी मिट्टी, हमारी पहचान' : 'About Chiluli — Our Heritage & Identity'}
+            {lang === 'hi' ? 'चिलूली — हमारी मिट्टी, हमारी पहचान' : 'About Chiluli — Our Heritage & Identity'}
           </h1>
           <p className="mt-3 text-sm sm:text-lg text-ivory/80 max-w-2xl leading-relaxed">
             {lang === 'hi'
@@ -46,7 +46,7 @@ export default function AboutPage() {
             <div className="space-y-4 text-sm sm:text-base text-ink/80 leading-relaxed">
               <p>
                 {lang === 'hi'
-                  ? 'चिलुली उत्तर प्रदेश के जनपद अमेठी के विकास खंड सिंहपुर के अंतर्गत एक ऐतिहासिक गाँव है। यहाँ की मिट्टी में आपसी भाईचारा, कृषि संस्कृति और लोक परंपराओं की गहरी जड़ें हैं। गाँव का सामाजिक ढाँचा जनसहभागिता और आपसी सहयोग पर आधारित है।'
+                  ? 'चिलूली उत्तर प्रदेश के जनपद अमेठी के विकास खंड सिंहपुर के अंतर्गत एक ऐतिहासिक गाँव है। यहाँ की मिट्टी में आपसी भाईचारा, कृषि संस्कृति और लोक परंपराओं की गहरी जड़ें हैं। गाँव का सामाजिक ढाँचा जनसहभागिता और आपसी सहयोग पर आधारित है।'
                   : 'Chiluli is an authentic rural settlement situated in the Singhpur Development Block of Amethi district, Uttar Pradesh. Rooted in deep agricultural traditions, mutual brotherhood, and rich folk heritage, the village community thrives on collective civic cooperation.'}
               </p>
               <p>
@@ -161,15 +161,33 @@ export default function AboutPage() {
         <section className="rounded-2xl border border-gold/40 bg-sand/30 p-6 sm:p-8">
           <div className="flex items-start gap-3.5">
             <Sparkles className="h-5 w-5 text-gold shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-serif text-lg font-semibold text-navy">
+            <div className="w-full">
+              <h4 className="font-serif text-lg sm:text-xl font-semibold text-navy">
                 {lang === 'hi' ? 'सांख्यिकीय आंकड़े एवं अभिलेख सत्यापन' : 'Statistical Records & Verification Notice'}
               </h4>
               <p className="mt-1.5 text-xs sm:text-sm text-ink/75 leading-relaxed">
                 {lang === 'hi'
-                  ? 'जनगणना आंकड़े, परिवार संख्या और विद्यालय सुविधाओं का आधिकारिक पुनरीक्षण राजस्व व ब्लॉक स्तर पर किया जा रहा है। सत्यापन पूर्ण होते ही विस्तृत डेटा यहाँ प्रदर्शित किया जाएगा।'
-                  : 'Official census statistics, household counts, and school infrastructural data are under administrative collation with Block Singhpur records.'}
+                  ? 'ग्राम पंचायत चिलूली की जनसंख्या, कुल परिवार (घर) एवं भौगोलिक क्षेत्रफल के अद्यतन आंकड़े नीचे दर्ज हैं। विद्यालय सुविधाओं व अन्य विकास परियोजनाओं का विवरण नियमित रूप से अपडेट किया जा रहा है।'
+                  : 'Updated village statistics for Population, Households (Houses), and Total Area of Gram Panchayat Chiluli are presented below. School facilities and ongoing project details are updated periodically.'}
               </p>
+
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {villageStats.map((stat) => (
+                  <div
+                    key={stat.key}
+                    className="rounded-2xl border border-gold/35 bg-pearl p-4 sm:p-5 shadow-sm"
+                  >
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gold">
+                      {tr(stat.label)}
+                    </p>
+                    <p className="mt-1.5 font-serif text-2xl sm:text-3xl font-bold text-navy">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-[11px] text-ink/60">{tr(stat.note)}</p>
+                  </div>
+                ))}
+              </div>
+
               <div className="mt-4 flex flex-wrap gap-2">
                 {pending.map((k, i) => (
                   <span

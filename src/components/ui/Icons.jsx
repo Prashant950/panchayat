@@ -16,6 +16,27 @@ export const Fb = ({ className = 'h-5 w-5' }) => (
   <svg {...p} className={className}><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg>
 );
 
+export const XIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...p} className={className}>
+    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+  </svg>
+);
+
+export const YouTube = ({ className = 'h-5 w-5' }) => (
+  <svg {...p} className={className}>
+    <rect x="2" y="5" width="20" height="14" rx="4" />
+    <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const LinkedIn = ({ className = 'h-5 w-5' }) => (
+  <svg {...p} className={className}>
+    <rect x="3" y="3" width="18" height="18" rx="3" />
+    <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0" />
+  </svg>
+);
+
 export const Plus = ({ className = 'h-5 w-5' }) => (
   <svg {...p} className={className}><path d="M12 5v14M5 12h14" /></svg>
 );
